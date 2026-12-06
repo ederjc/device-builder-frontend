@@ -72,6 +72,7 @@ export const WIZARD_BOARD_PLATFORMS: readonly WizardBoardPlatform[] = [
   { platform: "rtl87xx", variant: "", mcu: "rtl8720d", label: "RTL8720D" },
   { platform: "ln882x", variant: "", mcu: "ln882h", label: "LN882H" },
   { platform: "nrf52", variant: "", label: "nRF52" },
+  { platform: "infineon", variant: "", label: "PSoC 6" },
 ];
 
 /**

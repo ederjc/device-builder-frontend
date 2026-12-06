@@ -36,6 +36,13 @@ describe("wizard step-board platform chips", () => {
     expect(nrf52?.variant).toBe("");
   });
 
+  it("includes a PSoC 6 chip backed by the infineon platform", () => {
+    const psoc6 = WIZARD_BOARD_PLATFORMS.find((p) => p.label === "PSoC 6");
+    expect(psoc6).toBeDefined();
+    expect(psoc6?.platform).toBe("infineon");
+    expect(psoc6?.variant).toBe("");
+  });
+
   it("splits the rp2 platform into separate RP2040 and RP2350 chips", () => {
     // ESPHome's `rp2` platform key covers both the original RP2040
     // and the newer RP2350 (Raspberry Pi Pico 2). Each gets its own
@@ -170,6 +177,7 @@ describe("wizard step-board platform chips", () => {
     const accepted = new Set([
       "esp32",
       "esp8266",
+      "infineon",
       "rp2",
       "bk72xx",
       "rtl87xx",
@@ -184,6 +192,7 @@ describe("wizard step-board platform chips", () => {
   describe("platformToPreset", () => {
     it("narrows to the one chip of a single-chip platform", () => {
       expect(platformToPreset("nrf52")).toEqual({ label: "nRF52" });
+      expect(platformToPreset("infineon")).toEqual({ label: "PSoC 6" });
     });
 
     it("narrows to the whole platform when it has several chips, named by them", () => {
